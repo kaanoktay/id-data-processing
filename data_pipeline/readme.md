@@ -1,0 +1,30 @@
+# First 1/3 of All IDs
+- Number of ID folders: 749,737
+    - Total images: 10,512,908
+    - Folder: metadata/
+- Number of ID folders with n_sfw > 1 & n_ok: 652,022
+    - n_ok filters: eliminate too big images, loading problems, low res (one side < 512) etc.
+    - n_sfw filter: eliminate nsfw score > 0.9
+    - Total images: 8,759,936
+    - Folder: sfw_metadata/
+- Number of ID folders with n_with_faces > 1: 596,415
+    - num_faces filter: eliminate images with no detected faces
+    - n_with_faces filter: eliminate IDs with < 2 images with a detected face
+    - Total images: 7,447,348
+    - Folder: face_sfw_metadata/
+- Number of ID folders with n_single_face > 1: 587,574
+    - Total images with single detected face: 7,004,693
+    - Folder: single_face_sfw_metadata/
+- Number of ID folders with much safer filters nsfw_score <= 0.8 & max_img_per_id <= 100: 585,577
+    - Total images with safer filters: 6,651,443
+    - Folder: safe_metadata/
+- Number of ID folders with det_score >= 0.7 and deduplication: 553,925
+    - det_score filter: eliminate detected faces with low confidence score
+    - deduplication: eliminate photos with the same sha256 and phash hex codes
+    - Total images: 5,862,893
+    - Folder: safe_metadata_3/ (_2 is dedup and _3 is det_score filter on top)
+- Number of ID folders with short_side > 1024 & 5 < n_images <= 20: 156,322
+    - From each id, 5 random images are chosen
+    - Total images: 781,610
+    - Folder: high_quality_metadata
+
